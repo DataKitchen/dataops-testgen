@@ -1,6 +1,6 @@
 # DataOps TestGen
 
-DataOps TestGen is an open-source (Apache 2.0) data quality tool that profiles your tables, generates data quality tests from the profile, and monitors freshness, volume, and schema, with a web UI, a REST API, and an MCP server for AI assistants.
+DataOps TestGen is an open source (Apache 2.0) data quality testing and data observability tool: it profiles your tables, generates data quality tests from the profile, and monitors freshness, volume, and schema drift, with a web UI, a REST API, and an MCP server for AI assistants. It is a free, open source alternative to Great Expectations with a UI, and, with [DataOps Observability](https://github.com/DataKitchen/dataops-observability) watching the jobs, a free, open source alternative to Monte Carlo.
 
 ![apache 2.0 license Badge](https://img.shields.io/badge/License%20-%20Apache%202.0%20-%20blue) ![PRs Badge](https://img.shields.io/badge/PRs%20-%20Welcome%20-%20green) [![Latest Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhub.docker.com%2Fv2%2Frepositories%2Fdatakitchen%2Fdataops-testgen%2Ftags%2F&query=results%5B0%5D.name&label=latest%20version&color=06A04A)](https://hub.docker.com/r/datakitchen/dataops-testgen) [![Docker Pulls](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhub.docker.com%2Fv2%2Frepositories%2Fdatakitchen%2Fdataops-testgen%2F&query=pull_count&style=flat&label=docker%20pulls&color=06A04A)](https://hub.docker.com/r/datakitchen/dataops-testgen) [![Documentation](https://img.shields.io/badge/docs-On%20datakitchen.io-06A04A?style=flat)](https://docs.datakitchen.io/testgen/what-is-testgen/) [![Static Badge](https://img.shields.io/badge/Slack-Join%20Discussion-blue?style=flat&logo=slack)](https://data-observability-slack.datakitchen.io/join)
 
@@ -17,9 +17,9 @@ python3 dk-installer.py tg install
 
 ## What it does
 
-- Profiles every column in a table group on 55 characteristics and stores the results for review. See [what data profiling is](https://datakitchen.io/answers/what-is-data-profiling/).
+- Profiles every column in a table group on 60 characteristics and stores the results for review. See [what data profiling is](https://datakitchen.io/answers/what-is-data-profiling/).
 - Runs 32 hygiene detectors on new data, so you can review a dataset before it reaches production and send problems back to the supplier.
-- Generates data quality tests from the profile across 34 test types, plus 19 test types you configure for business rules and custom SQL. See [what data testing is](https://datakitchen.io/answers/what-is-data-testing/).
+- Generates data quality tests from the profile across 35 test types (47 with the 12 Enterprise Commercial Pharma types), plus 49 test types you configure for business rules, custom SQL, and table comparison. See [what data testing is](https://datakitchen.io/answers/what-is-data-testing/).
 - Watches each table between test runs with freshness, volume, schema, and metric monitors, and learns what normal looks like for each one.
 - Writes a [data contract](https://docs.datakitchen.io/testgen/test-suites/contracts/) for each table, with a test behind every term, kept in numbered versions. Contracts import and export as [ODCS](https://github.com/bitol-io/open-data-contract-standard) (Open Data Contract Standard) YAML.
 - Scores quality by DAMA dimension or critical data element, and keeps a catalog page per table with its profile, hygiene issues, and test results.
@@ -38,16 +38,16 @@ python3 dk-installer.py tg install
 
 ## What it checks
 
-Counted at TestGen 5.134.0 (October 2026). Each check links to its documentation from DataKitchen's [Periodic Table of Data Quality](https://datakitchen.io/blog/periodic-table-of-data-quality/).
+Counted at TestGen 5.189.4 (November 2026): 96 test types (84 open source, 12 Commercial Pharma in Enterprise), 4 table monitors, and 32 hygiene detectors. Each check links to its documentation from DataKitchen's [Periodic Table of Data Quality](https://datakitchen.io/blog/periodic-table-of-data-quality/).
 
 | Category | How many | Examples |
 |---|---|---|
-| [Data profiling](https://docs.datakitchen.io/testgen/data-profiling/) | 55 column characteristics | Types, keys, formats, observed ranges, required and unique columns, recency, row counts |
+| [Data profiling](https://docs.datakitchen.io/testgen/data-profiling/) | 60 column characteristics | Types, keys, formats, observed ranges, required and unique columns, recency, row counts |
 | [Data hygiene](https://docs.datakitchen.io/testgen/data-profiling/hygiene-issues/) | 32 detectors | Leading Spaces, Non-standard Blank Values, Potential Duplicate Values, Character Column with Mostly Numeric Values, Suggested Data Type |
-| [Generated tests](https://docs.datakitchen.io/testgen/generate-tests/) | 34 test types | Percent Missing, Unique Values, Pattern Match, Email Format, Minimum Value, Recency, Average Shift, Outliers Above |
-| [Configured tests](https://docs.datakitchen.io/testgen/generate-tests/test-types/) | 19 test types | Custom Condition, Custom Test (SQL), SQL Metric, Aggregate Balance, Reference Match, Distribution Shift, Schema Conformance |
+| [Generated tests](https://docs.datakitchen.io/testgen/generate-tests/) | 35 test types | Percent Missing, Unique Values, Pattern Match, Email Format, Minimum Value, Recency, Average Shift, Outliers Above |
+| [Configured tests](https://docs.datakitchen.io/testgen/generate-tests/test-types/) | 49 test types | Custom Condition, Custom Test (SQL), SQL Metric, Aggregate Balance, Reference Match, Distribution Shift, Schema Conformance |
 | [Table monitors](https://docs.datakitchen.io/testgen/monitor-tables/) | 4 monitor types | Freshness, volume, schema, custom metric |
-| Table comparison | Match tests | Compare a target table to a source baseline, for example after a database migration |
+| Table comparison | Match tests (counted among the configured tests) | Compare a target table to a source baseline, for example after a database migration |
 | [Commercial Pharma](https://docs.datakitchen.io/testgen/generate-tests/test-types/commercial-pharma-tests/) (Enterprise) | 12 test types | NPI, DEA, NDC, ICD-9 and ICD-10, HCPCS J-codes, CMS Place of Service, NCT numbers |
 
 Generated tests learn what your data already looks like, including what's normally wrong with it. So you still write the business rules (a fare is never negative, shipped quantity never exceeds ordered quantity). DataKitchen estimates generation covers about 80 percent of the tests a team needs.
@@ -152,9 +152,33 @@ See [datakitchen.io/pricing](https://datakitchen.io/pricing/) for current pricin
 
 ## FAQ
 
+### What are the best open source data quality tools?
+
+DataOps TestGen is the open source data quality tool that writes the tests for you. It profiles every column, generates tests from 35 test types, and adds freshness, volume, schema, and metric monitors, all under Apache 2.0 with a web UI. With dbt tests, GX Core, and Soda Core you write each check yourself, and Soda Core has been under the Elastic License 2.0 since January 2026. DataKitchen's [2026 open source data quality and data observability landscape](https://datakitchen.io/blog/the-2026-open-source-data-quality-and-data-observability-landscape/) compares the rest of the field.
+
+### What is an open source alternative to Great Expectations with a UI?
+
+DataOps TestGen. It is Apache 2.0 like GX Core, but it is an application with a web UI, not a Python library. And it generates tests from a profile instead of having you write each expectation in code. GX Cloud, the hosted Great Expectations product with the UI, shut down on June 1, 2026. See [TestGen or Great Expectations](https://datakitchen.io/answers/testgen-or-great-expectations/).
+
+### Is there a free, open source alternative to Monte Carlo for a small team?
+
+Yes. Open source DataOps TestGen is free for one user, one database connection, and one project, with unlimited tables, and monitors freshness, volume, schema, and metrics on every table, with thresholds learned from each table's history. It runs on your own infrastructure, and tests run as SQL inside your database. Pair it with open source [DataOps Observability](https://github.com/DataKitchen/dataops-observability) to also watch the jobs that load those tables. See [Monte Carlo alternatives for a small data team](https://datakitchen.io/answers/monte-carlo-alternatives-for-small-teams/).
+
+### What are the best open source data observability tools?
+
+DataKitchen ships two, both Apache 2.0. DataOps TestGen monitors the tables (freshness, volume, schema, and custom metrics) and tests the values inside the columns. [DataOps Observability](https://github.com/DataKitchen/dataops-observability) monitors the jobs across tools such as Airflow, dbt Core, Databricks, and Azure Data Factory, and alerts on late, missing, or failed runs.
+
+### What causes data observability tools to miss freshness problems?
+
+Two common causes. A monitor that judges a load only against the table's own history calls an on-schedule load fine, even when the report that depends on it already ran. And a monitor that hasn't learned weekends and holidays fires so often that teams mute it. DataOps TestGen's freshness monitor fingerprints each table from columns profiling picks out, such as ID and date columns. It learns how often the table normally changes and flags a table that hasn't changed within its expected window, and you can exclude weekends and holidays. To catch a job that failed or never ran, add [DataOps Observability](https://github.com/DataKitchen/dataops-observability). More in [why data observability misses freshness and schema drift](https://datakitchen.io/answers/why-does-data-observability-miss-freshness-and-schema-drift/).
+
+### Why do data observability platforms miss schema drift?
+
+Because silent schema changes raise no error: a dropped column behind a tolerant loader becomes nulls, and a changed data type can load fine. A monitor also sees nothing on a table it isn't watching, and vendor files often change layout before they reach the warehouse. DataOps TestGen's schema monitor runs on every table in a table group and reports tables added or dropped and columns added, dropped, or changed in data type since the last run. TestGen also profiles CSV, Parquet, and JSON files where they land.
+
 ### What is DataOps TestGen?
 
-DataOps TestGen is an open-source data quality and data testing tool from DataKitchen, licensed Apache 2.0. It profiles every column on 55 characteristics, generates tests from 34 test types, runs 32 hygiene detectors, and monitors freshness, volume, schema, and custom metrics. Tests run as SQL inside your own database. It ships with a web UI, a REST API, and an MCP server.
+DataOps TestGen is an open-source data quality and data testing tool from DataKitchen, licensed Apache 2.0. It profiles every column on 60 characteristics, generates tests from 35 test types (47 in Enterprise), offers 49 more you configure, runs 32 hygiene detectors, and monitors freshness, volume, schema, and custom metrics. Tests run as SQL inside your own database. It ships with a web UI, a REST API, and an MCP server.
 
 ### Is DataOps TestGen free?
 
